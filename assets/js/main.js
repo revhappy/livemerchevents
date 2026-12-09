@@ -2,7 +2,7 @@
    Live Merch Events — homepage behaviour
    - Lead forms (inline + quote dialog): validation, submit, success state
    - Quote dialog open/close
-   - Mobile menu
+   - Hero background video (reduced motion, pause/play, off-screen pause)
    ========================================================================== */
 
 /* ==========================================================================
@@ -208,7 +208,6 @@ if (dialog && typeof dialog.showModal === "function") {
     trigger.addEventListener("click", (event) => {
       event.preventDefault();
       lastTrigger = trigger;
-      closeMobileNav();
       // Start fresh if the last visit ended in the thank-you state.
       if (!dialogHost.querySelector("[data-lead-success]").hidden) resetLeadForm(dialogHost);
       dialog.showModal();
@@ -235,35 +234,6 @@ if (dialog && typeof dialog.showModal === "function") {
 }
 
 /* --------------------------------------------------------------------------
-   Mobile menu
-   -------------------------------------------------------------------------- */
-const navToggle = document.querySelector("[data-nav-toggle]");
-const nav = document.getElementById("site-nav");
-
-function closeMobileNav() {
-  if (!navToggle || !nav) return;
-  navToggle.setAttribute("aria-expanded", "false");
-  nav.classList.remove("is-open");
-}
-
-if (navToggle && nav) {
-  navToggle.addEventListener("click", () => {
-    const open = navToggle.getAttribute("aria-expanded") === "true";
-    navToggle.setAttribute("aria-expanded", String(!open));
-    nav.classList.toggle("is-open", !open);
-  });
-  nav.addEventListener("click", (event) => {
-    if (event.target.closest("a")) closeMobileNav();
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && nav.classList.contains("is-open")) {
-      closeMobileNav();
-      navToggle.focus();
-    }
-  });
-}
-
-/* --------------------------------------------------------------------------
    Hero background video
    - The HTML has autoplay/muted/loop/playsinline, so it plays without JS.
    - prefers-reduced-motion: CSS hides the video and shows the still under it;
@@ -273,6 +243,7 @@ if (navToggle && nav) {
    -------------------------------------------------------------------------- */
 const heroVideo = document.querySelector("[data-hero-video]");
 const heroToggle = document.querySelector("[data-video-toggle]");
+const heroToggleLabel = heroToggle && heroToggle.querySelector("[data-video-toggle-label]");
 
 if (heroVideo) {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -288,7 +259,7 @@ if (heroVideo) {
     if (!heroToggle) return;
     heroToggle.hidden = reduceMotion.matches;
     heroToggle.dataset.state = userPaused ? "paused" : "playing";
-    heroToggle.setAttribute("aria-label", userPaused ? "Play background video" : "Pause background video");
+    if (heroToggleLabel) heroToggleLabel.textContent = userPaused ? "Play video" : "Pause video";
   };
 
   const sync = () => {
@@ -324,14 +295,4 @@ if (heroVideo) {
   }
 
   sync();
-}
-
-/* --------------------------------------------------------------------------
-   Header rule appears once the page scrolls
-   -------------------------------------------------------------------------- */
-const header = document.querySelector("[data-header]");
-if (header) {
-  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
 }

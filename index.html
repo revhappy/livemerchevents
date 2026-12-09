@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Live Event Printing &amp; On-Site Custom Merch | Live Merch Events</title>
-  <meta name="description" content="Live Merch Events brings the print shop to your event: custom t-shirts, hats and totes printed live on-site for corporate events, music festivals, trade shows and brand launches. Mobile print stations in LA, Las Vegas and nationwide.">
-  <meta name="theme-color" content="#14264A">
+  <meta name="description" content="Live Merch Events brings the print shop to your event: custom t-shirts, hats and totes made live, on the spot, for corporate events, music festivals, trade shows and brand launches. Mobile print stations in LA, Las Vegas and nationwide.">
+  <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/png" href="assets/img/favicon-64.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&amp;family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&amp;display=swap">
 
   <link rel="stylesheet" href="assets/css/styles.css">
   <script src="assets/js/main.js" defer></script>
@@ -18,37 +18,22 @@
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <header class="site-header on-navy" data-header>
-    <div class="wrap site-header__inner">
-      <a class="brand" href="#top" aria-label="Live Merch Events, back to top">
-        <img class="brand__mark" src="assets/img/logo-mark-160.png" width="160" height="162" alt="">
-        <span class="brand__name">Live Merch Events</span>
-      </a>
-
-      <nav class="site-nav" id="site-nav" aria-label="Main">
-        <ul class="site-nav__list">
-          <li><a href="#what-we-do">What we do</a></li>
-          <li><a href="#why-us">Why us</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-
-      <div class="site-header__actions">
-        <a class="btn btn--marigold btn--compact" href="#contact" data-open-quote>Get a quote</a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
-          <span class="nav-toggle__bars" aria-hidden="true"></span>
-          <span class="visually-hidden">Menu</span>
-        </button>
-      </div>
-    </div>
+  <!-- No bar and no logo: three quiet text links sit over the video and scroll away with it. -->
+  <header class="masthead">
+    <nav class="wrap masthead__nav" aria-label="Main">
+      <ul class="masthead__links">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#questions">Questions</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
   </header>
 
   <main id="main">
     <!-- Hero: looping event footage behind the headline.
          The still underneath is the video's first frame. It shows while the video loads,
          if autoplay is blocked, and instead of the video under prefers-reduced-motion. -->
-    <section class="hero on-navy" id="top" aria-labelledby="hero-title">
+    <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero__media" aria-hidden="true">
         <img class="hero__still" src="assets/img/hero-event-floor-poster-720.webp" width="720" height="1280" alt="" fetchpriority="high">
         <video class="hero__video" data-hero-video autoplay muted loop playsinline preload="auto"
@@ -59,129 +44,136 @@
       </div>
 
       <div class="wrap hero__content">
-        <h1 class="hero__title" id="hero-title">Live event printing &amp; <span class="nowrap">on-site</span> custom&nbsp;merch</h1>
-        <div class="hero__intro">
-          <p class="hero__lede">We bring the print shop to your event and create custom t&#8209;shirts, hats and totes live, on the spot. For corporate events, music festivals, trade shows and brand launches.</p>
-          <a class="btn btn--marigold" href="#contact" data-open-quote>Get a quote</a>
-        </div>
-        <p class="hero__where">Mobile print stations in LA, Las&nbsp;Vegas and nationwide. <span class="hero__where-line">25+ years in the industry.</span></p>
-      </div>
+        <h1 class="hero__title" id="hero-title"><span>We bring the print shop</span> <span>to your event.</span></h1>
 
-      <button class="hero__toggle" type="button" data-video-toggle aria-label="Pause background video" hidden>
-        <svg class="hero__toggle-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor"/></svg>
-        <svg class="hero__toggle-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3.5 1.8 12 7l-8.5 5.2z" fill="currentColor"/></svg>
-      </button>
+        <div class="hero__foot">
+          <div class="hero__intro">
+            <p class="hero__lede">Live Merch Events makes custom t&#8209;shirts, hats and totes live, on the spot, for corporate events, music festivals, trade shows and brand launches.</p>
+            <a class="btn btn--light" href="#contact" data-open-quote>Get a quote</a>
+          </div>
+          <div class="hero__aside">
+            <p class="hero__facts">Mobile print stations in LA, Las&nbsp;Vegas and nationwide. <span>25+ years in the industry.</span></p>
+            <button class="hero__toggle" type="button" data-video-toggle hidden>
+              <svg class="hero__toggle-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg>
+              <svg class="hero__toggle-play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 1 11 6l-8.5 5z" fill="currentColor"/></svg>
+              <span data-video-toggle-label>Pause video</span>
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Trusted by -->
-    <section class="trust" aria-labelledby="trust-title">
-      <div class="wrap trust__inner">
-        <h2 class="trust__label" id="trust-title">Trusted by</h2>
-        <ul class="trust__logos">
-          <li style="--h: 34px"><img src="assets/img/logos/gap.png" width="197" height="115" alt="GAP" loading="lazy"></li>
-          <li style="--h: 46px"><img src="assets/img/logos/foot-locker.png" width="94" height="59" alt="Foot Locker" loading="lazy"></li>
-          <li style="--h: 30px"><img src="assets/img/logos/riot-games.png" width="162" height="52" alt="Riot Games" loading="lazy"></li>
-          <li style="--h: 40px"><img src="assets/img/logos/xbox.png" width="140" height="115" alt="Xbox" loading="lazy"></li>
-          <li style="--h: 24px"><img src="assets/img/logos/live-nation.png" width="194" height="47" alt="Live Nation" loading="lazy"></li>
-          <li style="--h: 38px"><img src="assets/img/logos/hyundai.png" width="138" height="84" alt="Hyundai" loading="lazy"></li>
-          <li style="--h: 34px"><img src="assets/img/logos/coca-cola.png" width="182" height="64" alt="Coca-Cola" loading="lazy"></li>
-          <li style="--h: 20px"><img src="assets/img/logos/rivian.png" width="191" height="45" alt="Rivian" loading="lazy"></li>
+    <!-- Client logos -->
+    <section class="clients" aria-labelledby="clients-title">
+      <div class="wrap clients__inner">
+        <h2 class="clients__title" id="clients-title">Trusted by</h2>
+        <ul class="clients__logos">
+          <li style="--h: 30px"><img src="assets/img/logos/gap.png" width="197" height="115" alt="GAP" loading="lazy"></li>
+          <li style="--h: 42px"><img src="assets/img/logos/foot-locker.png" width="94" height="59" alt="Foot Locker" loading="lazy"></li>
+          <li style="--h: 27px"><img src="assets/img/logos/riot-games.png" width="162" height="52" alt="Riot Games" loading="lazy"></li>
+          <li style="--h: 36px"><img src="assets/img/logos/xbox.png" width="140" height="115" alt="Xbox" loading="lazy"></li>
+          <li style="--h: 22px"><img src="assets/img/logos/live-nation.png" width="194" height="47" alt="Live Nation" loading="lazy"></li>
+          <li style="--h: 34px"><img src="assets/img/logos/hyundai.png" width="138" height="84" alt="Hyundai" loading="lazy"></li>
+          <li style="--h: 31px"><img src="assets/img/logos/coca-cola.png" width="182" height="64" alt="Coca-Cola" loading="lazy"></li>
+          <li style="--h: 18px"><img src="assets/img/logos/rivian.png" width="191" height="45" alt="Rivian" loading="lazy"></li>
         </ul>
       </div>
     </section>
 
-    <!-- The challenge of standing out -->
-    <section class="challenge" aria-labelledby="challenge-title">
-      <div class="wrap">
-        <div class="challenge__head">
-          <h2 class="challenge__title" id="challenge-title">Guests don’t just take a <span class="nowrap">t-shirt.</span> They help make&nbsp;it.</h2>
-          <p class="challenge__body">When attendees take part in creating their own custom gear, live, it sparks conversations and authentic social sharing. A giveaway becomes a tangible experience, and that experience is what makes your brand hard to forget.</p>
-          <p class="statement challenge__statement">Studies show that 74% of consumers are more likely to buy a product after engaging with it at an&nbsp;event.</p>
+    <!-- Why it works: guests take part -->
+    <section class="make" aria-labelledby="make-title">
+      <div class="wrap make__grid">
+        <h2 class="display make__title" id="make-title">Guests don’t just take a t&#8209;shirt. They help make&nbsp;it.</h2>
+
+        <div class="make__text">
+          <p>When attendees create their own gear, live, it sparks conversation and authentic social sharing. They stay longer, and spend that time with your brand. A giveaway becomes an experience, and that’s what makes a brand hard to forget.</p>
+          <p class="make__stat">Studies show that 74% of consumers are more likely to buy a product after engaging with it at an&nbsp;event.</p>
         </div>
-        <div class="challenge__photos">
-          <figure class="challenge__photo challenge__photo--wide">
-            <img src="assets/img/patch-bar-720.webp" width="720" height="1000" loading="lazy"
-                 alt="Guests choosing patches from a long pink sorting table at a live event while a photographer leans in with a camera.">
+
+        <div class="make__photos">
+          <figure class="make__photo make__photo--a">
+            <img src="assets/img/press-crew-720.webp" width="720" height="1080" loading="lazy"
+                 alt="A guest with an event lanyard works at a pink print table beside a white heat press, while a camera operator films the station against a bright red wall.">
           </figure>
-          <figure class="challenge__photo challenge__photo--tall">
+          <figure class="make__photo make__photo--b">
             <img src="assets/img/tote-customizing-720.webp" width="720" height="1000" loading="lazy"
                  alt="A guest in a cap arranging patches on a canvas tote bag at the customization table, with a crowd of attendees behind.">
           </figure>
+          <figure class="make__photo make__photo--c">
+            <img src="assets/img/patch-tray-hands-720.webp" width="720" height="540" loading="lazy"
+                 alt="Close-up of guests’ hands choosing patches from a pink compartment tray and placing them on a canvas tote.">
+            <figcaption>Guests pick their patches, then the totes go under the press.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- Tailored merchandise solutions -->
-    <section class="solutions on-navy" id="what-we-do" aria-labelledby="solutions-title">
-      <figure class="solutions__photo">
-        <img src="assets/img/press-station-720.webp" width="720" height="1240" loading="lazy"
-             alt="An attendee with an event lanyard smoothing a canvas tote beside a white heat press on a pink table, with other guests customizing their bags behind.">
+    <!-- How it works: a real sequence, so it is numbered -->
+    <section class="process" id="how" aria-labelledby="how-title">
+      <div class="wrap process__grid">
+        <figure class="process__photo">
+          <img src="assets/img/patch-bar-720.webp" width="720" height="1000" loading="lazy"
+               alt="Guests choosing patches from a long pink sorting table at a live event while a photographer leans in with a camera.">
+        </figure>
+
+        <div class="process__body">
+          <h2 class="display process__title" id="how-title">From design prep to clean&#8209;up.</h2>
+          <p class="process__intro">We specialize in on-site screen printing and mobile custom merch activations, and we handle all of it. You focus on your guests. We run the station.</p>
+
+          <ol class="steps">
+            <li class="steps__item">
+              <h3 class="steps__name">Plan</h3>
+              <p>We tailor the merch to your brand and your event goals, with full-service design and sourcing, premium sustainable materials and on-brand packaging.</p>
+            </li>
+            <li class="steps__item">
+              <h3 class="steps__name">Set up</h3>
+              <p>We bring the equipment, presses, inks and professional operators to your venue, in LA, Las Vegas or anywhere nationwide.</p>
+            </li>
+            <li class="steps__item">
+              <h3 class="steps__name">Print live</h3>
+              <p>Guests customize their gear and watch it made on the spot, on super-soft garments with vibrant, durable inks. It’s merch they’ll want to wear again.</p>
+            </li>
+            <li class="steps__item">
+              <h3 class="steps__name">Pack up</h3>
+              <p>We print exactly what’s needed, so there are no leftovers and no waste. Then we clean up.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- One testimonial, as it appears on the current site -->
+    <section class="testimonial" aria-label="What a client said">
+      <figure class="wrap testimonial__inner">
+        <blockquote class="testimonial__quote">
+          <p>“Our branded merchandise was a huge hit at our annual summit. Attendees loved the quality and creativity, and we saw a significant boost in post-event engagement.”</p>
+        </blockquote>
+        <figcaption class="testimonial__source">Sarah L., Head of Events, FinTech Corp</figcaption>
       </figure>
-      <div class="solutions__content">
-        <h2 id="solutions-title">Tailored merchandise solutions</h2>
-        <p>We tailor the merch to your brand’s identity and your event goals. From concept to delivery, our team makes sure every item reflects your company’s values and vision.</p>
-        <ul class="solutions__list">
-          <li>Full-service design and sourcing</li>
-          <li>Premium, sustainable materials</li>
-          <li>On-brand packaging and presentation</li>
-        </ul>
-        <p>We specialize in on-site screen printing and mobile custom merch activations, and we bring all the equipment, presses, inks and professional operators directly to your venue.</p>
-        <a class="btn btn--marigold" href="#contact" data-open-quote>Get a quote</a>
-      </div>
     </section>
 
-    <!-- Why choose us -->
-    <section class="why" id="why-us" aria-labelledby="why-title">
-      <div class="wrap why__grid">
-        <div class="why__intro">
-          <h2 id="why-title">Why choose Live Merch Events</h2>
-          <p>What you can count on when we run the print station at your event.</p>
+    <!-- Questions -->
+    <section class="questions" id="questions" aria-labelledby="questions-title">
+      <div class="wrap questions__grid">
+        <h2 class="display questions__title" id="questions-title">Questions</h2>
+        <div class="questions__list">
+          <details class="question">
+            <summary>What types of merchandise do you offer?</summary>
+            <p>A wide range of customizable items, including apparel, tech accessories and eco-friendly products. At the event itself, we print t&#8209;shirts, hats and totes live.</p>
+          </details>
+          <details class="question">
+            <summary>Can you handle large-scale orders for enterprise events?</summary>
+            <p>Yes. We specialize in high-volume orders for large corporate events, with consistent quality and timely delivery.</p>
+          </details>
+          <details class="question">
+            <summary>Do you offer sustainable merchandise options?</summary>
+            <p>Yes. We prioritize eco-friendly materials and can recommend sustainable products that fit your brand values. Printing on demand also means no leftover stock.</p>
+          </details>
+          <details class="question">
+            <summary>How does the consultation work?</summary>
+            <p>Send a request with a few details. Our team contacts you to discuss your event goals and recommends what to make. The consultation is free.</p>
+          </details>
         </div>
-        <ul class="why__list">
-          <li class="why__item">
-            <h3>Proven expertise</h3>
-            <p>With 25+ years in the industry, we handle on-site printing from design prep to clean-up, so you can focus entirely on your guests.</p>
-          </li>
-          <li class="why__item">
-            <h3>Trusted by top brands</h3>
-            <p>Industry giants like Coca-Cola, Hyundai, Spotify and Live Nation count on us for high-impact merch activations.</p>
-          </li>
-          <li class="why__item">
-            <h3>Interactive engagement</h3>
-            <p>A live printing station isn’t just a booth, it’s a performance. Guests stay on-site longer and spend that time immersed in your brand message.</p>
-          </li>
-          <li class="why__item">
-            <h3>Retail-quality merch</h3>
-            <p>We use super-soft garments and vibrant, durable inks. The result is a premium, cohesive look that guests actually want to wear again and again.</p>
-          </li>
-          <li class="why__item">
-            <h3>Nationwide setup</h3>
-            <p>Mobile print stations in LA, Las Vegas and nationwide. We handle equipment, staff and logistics, with zero hassle or mess for you.</p>
-          </li>
-          <li class="why__item">
-            <h3>Eco-friendly production</h3>
-            <p>We print exactly what’s needed: no leftovers, no waste. Our on-demand model saves on costs and keeps production sustainable.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Testimonials (kept as on the current site, presented quietly) -->
-    <section class="quotes" aria-labelledby="quotes-title">
-      <div class="wrap quotes__grid">
-        <h2 class="quotes__title" id="quotes-title">What clients have said</h2>
-        <figure class="quote">
-          <blockquote>
-            <p>“Our branded merchandise was a huge hit at our annual summit. Attendees loved the quality and creativity, and we saw a significant boost in post-event engagement.”</p>
-          </blockquote>
-          <figcaption><span class="quote__name">Sarah L.</span> Head of Events, FinTech Corp</figcaption>
-        </figure>
-        <figure class="quote">
-          <blockquote>
-            <p>“The custom merchandise elevated our brand presence and made our booth the most visited at the expo. The team handled everything seamlessly.”</p>
-          </blockquote>
-          <figcaption><span class="quote__name">Mark D.</span> Marketing Director, GlobalTech</figcaption>
-        </figure>
       </div>
     </section>
 
@@ -189,19 +181,12 @@
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap contact__grid">
         <div class="contact__intro">
-          <h2 id="contact-title">Schedule your free consultation</h2>
-          <p>Take the first step toward an unforgettable event. Contact us for a complimentary consultation and find out how our merchandise can elevate your brand experience.</p>
-          <h3 class="contact__next-title">What happens next</h3>
-          <ol class="steps">
-            <li>You send us a request. Only your name is required.</li>
-            <li>Our team contacts you to discuss your event goals.</li>
-            <li>We recommend tailored merchandise solutions.</li>
-          </ol>
+          <h2 class="display contact__title" id="contact-title">Tell us about your event.</h2>
+          <p>Send us a few details and we’ll set up a free consultation to talk through your goals. Only your name is required.</p>
         </div>
 
-        <div class="contact__panel" data-form-host>
+        <div class="contact__form" data-form-host>
           <form class="lead-form" data-lead-form data-source="homepage-inline" novalidate>
-            <h3 class="lead-form__title">Tell us about your event</h3>
             <div class="lead-form__fields">
               <div class="field">
                 <label for="inline-name">Name</label>
@@ -209,94 +194,54 @@
                 <p class="field__error" id="inline-name-error" hidden></p>
               </div>
               <div class="field">
-                <label for="inline-company">Company <span class="field__optional">(optional)</span></label>
+                <label for="inline-company">Company</label>
                 <input id="inline-company" name="company" type="text" autocomplete="organization">
               </div>
               <div class="field">
-                <label for="inline-phone">Phone number <span class="field__optional">(optional)</span></label>
+                <label for="inline-phone">Phone</label>
                 <input id="inline-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="inline-phone-error">
                 <p class="field__error" id="inline-phone-error" hidden></p>
               </div>
               <div class="field">
-                <label for="inline-email">Email <span class="field__optional">(optional)</span></label>
+                <label for="inline-email">Email</label>
                 <input id="inline-email" name="email" type="email" autocomplete="email" aria-describedby="inline-email-error">
                 <p class="field__error" id="inline-email-error" hidden></p>
               </div>
               <div class="field field--full">
-                <label for="inline-message">More information <span class="field__optional">(optional)</span></label>
+                <label for="inline-message">More information</label>
                 <textarea id="inline-message" name="message" rows="3" placeholder="Event type, date, location, rough guest count"></textarea>
               </div>
             </div>
             <div class="lead-form__footer">
-              <button class="btn btn--primary" type="submit" data-submit-label="Send request">Send request</button>
+              <button class="btn btn--light" type="submit" data-submit-label="Send request">Send request</button>
               <p class="lead-form__status" role="status" aria-live="polite"></p>
             </div>
           </form>
 
           <div class="lead-success" data-lead-success hidden tabindex="-1">
-            <h3 class="lead-success__title">Request sent</h3>
+            <h3 class="lead-success__title">Request sent.</h3>
             <p>Thanks, <span data-lead-first-name>there</span>. Our team will be in touch soon to talk through your event.</p>
-            <button class="btn btn--ghost" type="button" data-lead-reset>Send another request</button>
+            <button class="btn btn--outline" type="button" data-lead-reset>Send another request</button>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="faq" id="faq" aria-labelledby="faq-title">
-      <div class="wrap faq__grid">
-        <div class="faq__intro">
-          <h2 id="faq-title">Frequently asked questions</h2>
-          <p>Something else on your mind? <a href="#contact">Send us a message</a> and we’ll get back to you.</p>
-        </div>
-        <div class="faq__list">
-          <details class="faq__item">
-            <summary>What types of merchandise do you offer?</summary>
-            <p>We provide a wide range of customizable items, including apparel, tech accessories, eco-friendly products and more.</p>
-          </details>
-          <details class="faq__item">
-            <summary>How does the consultation process work?</summary>
-            <p>After you submit your request, our team will contact you to discuss your event goals and recommend tailored merchandise solutions.</p>
-          </details>
-          <details class="faq__item">
-            <summary>Can you handle large-scale orders for enterprise events?</summary>
-            <p>Yes. We specialize in fulfilling high-volume orders for large corporate events, ensuring quality and timely delivery.</p>
-          </details>
-          <details class="faq__item">
-            <summary>Do you offer sustainable merchandise options?</summary>
-            <p>Absolutely. We prioritize eco-friendly materials and can recommend sustainable products that align with your brand values.</p>
-          </details>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer on-navy" aria-labelledby="footer-title">
-    <div class="wrap">
-      <div class="site-footer__cta">
-        <div>
-          <h2 id="footer-title">Get in touch</h2>
-          <p>Reach out for more information or to schedule your free consultation. We’re here to help your brand shine at every event.</p>
-        </div>
-        <a class="btn btn--marigold" href="#contact" data-open-quote>Get a quote</a>
-        <!--
-          Contact details: the live site only shows placeholder contact info.
-          Add the real details here once confirmed:
-            Email: [email]
-            Phone: [phone]
-        -->
-      </div>
-      <div class="site-footer__base">
-        <a class="brand brand--footer" href="#top">
-          <img class="brand__mark" src="assets/img/logo-mark-160.png" width="160" height="162" alt="" loading="lazy">
-          <span class="brand__name">Live Merch Events</span>
-        </a>
-        <ul class="site-footer__links">
-          <li><a href="/privacy">Privacy Policy</a></li>
-          <li><a href="/terms">Terms of Service</a></li>
-        </ul>
-        <p class="site-footer__legal">© 2026 Live Merch Events. All rights reserved.</p>
-      </div>
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p class="footer__name">Live Merch Events</p>
+      <!--
+        Contact details: the live site only shows placeholder contact info.
+        Add the real details here once confirmed:
+          Email: [email]
+          Phone: [phone]
+      -->
+      <ul class="footer__links">
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
+      </ul>
+      <p class="footer__legal">© 2026 Live Merch Events</p>
     </div>
   </footer>
 
@@ -304,9 +249,9 @@
   <dialog class="quote-dialog" id="quote-dialog" aria-labelledby="quote-dialog-title">
     <div class="quote-dialog__inner" data-form-host>
       <div class="quote-dialog__head">
-        <h2 class="quote-dialog__title" id="quote-dialog-title">Get a quote</h2>
+        <h2 class="display quote-dialog__title" id="quote-dialog-title">Get a quote</h2>
         <button class="quote-dialog__close" type="button" data-dialog-close aria-label="Close">
-          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="1.5"/></svg>
         </button>
       </div>
       <p class="quote-dialog__intro">Tell us a little about your event and we’ll be in touch to talk it through. Only your name is required.</p>
@@ -319,34 +264,34 @@
             <p class="field__error" id="dialog-name-error" hidden></p>
           </div>
           <div class="field">
-            <label for="dialog-company">Company <span class="field__optional">(optional)</span></label>
+            <label for="dialog-company">Company</label>
             <input id="dialog-company" name="company" type="text" autocomplete="organization">
           </div>
           <div class="field">
-            <label for="dialog-phone">Phone number <span class="field__optional">(optional)</span></label>
+            <label for="dialog-phone">Phone</label>
             <input id="dialog-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="dialog-phone-error">
             <p class="field__error" id="dialog-phone-error" hidden></p>
           </div>
           <div class="field">
-            <label for="dialog-email">Email <span class="field__optional">(optional)</span></label>
+            <label for="dialog-email">Email</label>
             <input id="dialog-email" name="email" type="email" autocomplete="email" aria-describedby="dialog-email-error">
             <p class="field__error" id="dialog-email-error" hidden></p>
           </div>
           <div class="field field--full">
-            <label for="dialog-message">More information <span class="field__optional">(optional)</span></label>
+            <label for="dialog-message">More information</label>
             <textarea id="dialog-message" name="message" rows="4" placeholder="Event type, date, location, rough guest count, what you’d like printed"></textarea>
           </div>
         </div>
         <div class="lead-form__footer">
-          <button class="btn btn--primary" type="submit" data-submit-label="Send request">Send request</button>
+          <button class="btn btn--ink" type="submit" data-submit-label="Send request">Send request</button>
           <p class="lead-form__status" role="status" aria-live="polite"></p>
         </div>
       </form>
 
       <div class="lead-success" data-lead-success hidden tabindex="-1">
-        <h3 class="lead-success__title">Request sent</h3>
+        <h3 class="lead-success__title">Request sent.</h3>
         <p>Thanks, <span data-lead-first-name>there</span>. Our team will be in touch soon to talk through your event.</p>
-        <button class="btn btn--primary" type="button" data-dialog-close>Close</button>
+        <button class="btn btn--ink" type="button" data-dialog-close>Close</button>
       </div>
     </div>
   </dialog>
