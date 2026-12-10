@@ -60,65 +60,51 @@
   </header>
 
   <main id="main">
-    <!-- Hero: Asymmetric Editorial Split with Native-Portrait Event Reel -->
+    <!-- Hero: Full-Bleed Looping Event Video Backdrop -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="wrap hero__grid">
-        <div class="hero__copy">
-          <p class="mono-meta hero__meta">
-            <span>Los Angeles · Las Vegas · Nationwide</span>
-            <span class="mono-meta__sep" aria-hidden="true">/</span>
-            <span>25+ Years in Production</span>
-          </p>
+      <div class="hero__media" aria-hidden="true">
+        <img class="hero__still" src="../assets/img/hero-event-floor-poster-720.webp" width="720" height="1280" alt="" fetchpriority="high">
+        <video class="hero__video" data-hero-video autoplay muted loop playsinline preload="auto"
+               poster="../assets/img/hero-event-floor-poster-720.webp" disablepictureinpicture disableremoteplayback>
+          <source src="../assets/video/hero-event-floor-720.webm" type="video/webm; codecs=vp9">
+          <source src="../assets/video/hero-event-floor-720.mp4" type="video/mp4">
+        </video>
+      </div>
 
-          <h1 class="editorial-display hero__title" id="hero-title">
-            We bring the <em>print shop</em> to your event.
-          </h1>
+      <div class="wrap hero__content">
+        <p class="mono-meta hero__meta">
+          <span>Los Angeles · Las Vegas · Nationwide</span>
+          <span class="mono-meta__sep" aria-hidden="true">/</span>
+          <span>25+ Years in Production</span>
+        </p>
 
+        <h1 class="editorial-display hero__title" id="hero-title">
+          We bring the <em>print&nbsp;shop</em> to your event.
+        </h1>
+
+        <div class="hero__foot">
           <p class="hero__lede">
             Custom t&#8209;shirts, hats, and totes printed live on the spot—turning corporate events, music festivals, trade shows, and brand launches into hands&#8209;on brand experiences.
           </p>
 
-          <div class="hero__actions">
-            <a class="btn btn--ivory" href="#contact" data-open-quote>Request a quote</a>
-            <a class="text-link text-link--light" href="#activations">See live activations <span aria-hidden="true">→</span></a>
-          </div>
-
           <dl class="hero__specs">
             <div class="hero__spec">
               <dt>Live Merch</dt>
-              <dd>T&#8209;shirts, hats &amp; canvas totes</dd>
+              <dd>T&#8209;shirts, hats &amp; totes</dd>
             </div>
             <div class="hero__spec">
               <dt>Turnkey Crew</dt>
-              <dd>Presses, inks &amp; operators included</dd>
-            </div>
-            <div class="hero__spec">
-              <dt>On-Demand</dt>
-              <dd>Zero leftover stock or waste</dd>
+              <dd>Presses, inks &amp; operators</dd>
             </div>
           </dl>
-        </div>
 
-        <div class="hero__reel">
-          <div class="reel-frame">
-            <img class="reel-frame__still" src="../assets/img/hero-event-floor-poster-720.webp" width="720" height="1280" alt="Guests customizing merch at a live on-site printing activation" fetchpriority="high">
-            <video class="reel-frame__video" data-hero-video autoplay muted loop playsinline preload="auto"
-                   poster="../assets/img/hero-event-floor-poster-720.webp" disablepictureinpicture disableremoteplayback aria-hidden="true">
-              <source src="../assets/video/hero-event-floor-720.webm" type="video/webm; codecs=vp9">
-              <source src="../assets/video/hero-event-floor-720.mp4" type="video/mp4">
-            </video>
-
-            <div class="reel-frame__bar">
-              <span class="reel-frame__caption">
-                <span class="reel-frame__dot" aria-hidden="true"></span>
-                Live activation floor
-              </span>
-              <button class="reel-toggle" type="button" data-video-toggle hidden>
-                <svg class="reel-toggle__pause" width="10" height="10" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg>
-                <svg class="reel-toggle__play" width="10" height="10" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 1 11 6l-8.5 5z" fill="currentColor"/></svg>
-                <span data-video-toggle-label>Pause</span>
-              </button>
-            </div>
+          <div class="hero__actions">
+            <a class="btn btn--ivory" href="#contact" data-open-quote>Request a quote</a>
+            <button class="hero__toggle" type="button" data-video-toggle hidden>
+              <svg class="hero__toggle-pause" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg>
+              <svg class="hero__toggle-play" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 1 11 6l-8.5 5z" fill="currentColor"/></svg>
+              <span data-video-toggle-label>Pause video</span>
+            </button>
           </div>
         </div>
       </div>

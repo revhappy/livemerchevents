@@ -288,7 +288,7 @@ if (heroVideo) {
     if (!heroToggle) return;
     heroToggle.hidden = reduceMotion.matches;
     heroToggle.dataset.state = userPaused ? "paused" : "playing";
-    if (heroToggleLabel) heroToggleLabel.textContent = userPaused ? "Play" : "Pause";
+    if (heroToggleLabel) heroToggleLabel.textContent = userPaused ? "Play video" : "Pause video";
   };
 
   const sync = () => {
