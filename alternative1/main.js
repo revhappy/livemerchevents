@@ -43,7 +43,9 @@ async function sendLead(lead) {
   if (lead.email) fields._replyto = lead.email;
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 20000);
+  // FormSubmit can take 30-40 seconds to answer. Give up only well after
+  // that, or visitors see an error for a lead that is still being sent.
+  const timer = setTimeout(() => controller.abort(), 60000);
   try {
     const res = await fetch(LEAD_ENDPOINT, {
       method: "POST",
