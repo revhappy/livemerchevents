@@ -1,8 +1,8 @@
 /* ==========================================================================
    Live Merch Events — Alternative 1 ("Editorial Production House")
    Warm natural cotton & archival paper paired with deep press-black obsidian,
-   refined editorial serif display (Instrument Serif), clean geometric body
-   (DM Sans), and understated monospaced production specs (IBM Plex Mono).
+   crisp bold display grotesque (Archivo), clean geometric body (DM Sans),
+   and understated monospaced production specs (IBM Plex Mono).
    ========================================================================== */
 
 :root {
@@ -18,10 +18,11 @@
   --ink-light: #F5F1E8;
   --muted-light: #B2ADA2;
 
-  /* Accent: screen-print vermilion */
-  --accent: #BD3B1D;
-  --accent-hover: #9F2F15;
-  --accent-bright: #E25A38;
+  /* Accent: popping warm vermilion-orange (plastisol print ink) */
+  --accent: #E6480D;
+  --accent-hover: #C93A06;
+  --accent-btn: #D84009;
+  --accent-bright: #FF621F;
 
   /* Borders & Rules */
   --rule-light: #DBD4C6;
@@ -32,7 +33,7 @@
   --error: #B42318;
 
   /* Typography */
-  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-display: "Archivo", "DM Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -113,14 +114,15 @@ a {
 
 /* Typography Helpers */
 .editorial-display {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  line-height: 0.98;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 .editorial-display em {
-  font-style: italic;
+  font-style: normal;
+  font-weight: 800;
   color: inherit;
 }
 
@@ -182,7 +184,7 @@ a {
 }
 
 .btn--accent {
-  background: var(--accent);
+  background: var(--accent-btn);
   color: #FFFFFF;
 }
 .btn--accent:hover {
@@ -386,15 +388,17 @@ a {
 }
 
 .hero__title {
-  font-size: clamp(3.35rem, 1.4rem + 5vw, 6.4rem);
-  line-height: 0.94;
-  letter-spacing: -0.025em;
+  font-size: clamp(2.75rem, 1.35rem + 3.8vw, 4.85rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
   color: var(--ink-light);
-  max-width: 11ch;
+  max-width: 12ch;
 }
 .hero__title em {
   color: var(--accent-bright);
-  font-style: italic;
+  font-style: normal;
+  font-weight: 800;
 }
 
 .hero__lede {
@@ -631,8 +635,8 @@ a {
 .experience__title-col { grid-column: 1 / span 6; }
 
 .experience__title {
-  font-size: clamp(2.65rem, 1.3rem + 3.6vw, 4.75rem);
-  line-height: 0.98;
+  font-size: clamp(2.2rem, 1.15rem + 2.8vw, 3.65rem);
+  line-height: 1.04;
   color: var(--ink);
 }
 .experience__title em { color: var(--accent); }
@@ -655,9 +659,11 @@ a {
 
 .stat-callout__num {
   flex: none;
-  font-family: var(--font-serif);
-  font-size: clamp(3rem, 2.2rem + 2vw, 4.25rem);
-  line-height: 0.9;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 1.8rem + 1.8vw, 3.75rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
   color: var(--ink);
 }
 
@@ -776,8 +782,8 @@ a {
 
 .section-head__title {
   grid-column: 1 / span 6;
-  font-size: clamp(2.5rem, 1.25rem + 3.4vw, 4.5rem);
-  line-height: 0.98;
+  font-size: clamp(2.15rem, 1.1rem + 2.6vw, 3.5rem);
+  line-height: 1.04;
 }
 .section-head__title em { color: var(--accent); }
 
@@ -833,12 +839,13 @@ a {
 }
 
 .stage__title {
-  font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem);
-  font-weight: 400;
-  line-height: 1.08;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.05rem + 0.5vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.16;
   color: var(--ink);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .stage__desc {
@@ -911,10 +918,11 @@ a {
 }
 
 .ledger__title {
-  font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 1.25rem + 0.7vw, 1.95rem);
-  font-weight: 400;
-  line-height: 1.1;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.05rem + 0.5vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.16;
   color: var(--ink-light);
   margin-bottom: 12px;
 }
@@ -961,10 +969,10 @@ a {
 }
 
 .capabilities__cta-title {
-  font-size: clamp(1.9rem, 1.2rem + 2vw, 3rem);
+  font-size: clamp(1.65rem, 1.1rem + 1.5vw, 2.35rem);
   color: var(--ink-light);
-  line-height: 1.04;
-  max-width: 18ch;
+  line-height: 1.1;
+  max-width: 22ch;
 }
 
 .capabilities__cta-text {
@@ -1042,10 +1050,11 @@ a {
   margin: 0;
 }
 .story__quote p {
-  font-family: var(--font-serif);
-  font-size: clamp(1.6rem, 1.15rem + 1.3vw, 2.35rem);
-  line-height: 1.18;
-  letter-spacing: -0.012em;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1rem + 0.85vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
   color: var(--ink);
 }
 
@@ -1099,7 +1108,7 @@ a {
 }
 
 .faq__title {
-  font-size: clamp(2.5rem, 1.3rem + 3vw, 4rem);
+  font-size: clamp(2.15rem, 1.15rem + 2.4vw, 3.25rem);
   color: var(--ink);
 }
 .faq__title em { color: var(--accent); }
@@ -1192,8 +1201,8 @@ a {
 }
 
 .contact__title {
-  font-size: clamp(2.75rem, 1.35rem + 3.8vw, 4.9rem);
-  line-height: 0.96;
+  font-size: clamp(2.35rem, 1.2rem + 2.9vw, 3.85rem);
+  line-height: 1.02;
   color: var(--ink-light);
 }
 .contact__title em { color: var(--accent-bright); }
@@ -1346,7 +1355,7 @@ a {
   margin-bottom: 10px;
 }
 .lead-success__title {
-  font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+  font-size: clamp(1.75rem, 1.3rem + 1.1vw, 2.25rem);
   color: var(--ink);
   margin-bottom: 12px;
 }
@@ -1386,8 +1395,10 @@ a {
 }
 
 .site-footer__brand {
-  font-size: clamp(2.4rem, 1.4rem + 3vw, 4rem);
-  line-height: 0.95;
+  font-size: clamp(1.85rem, 1.15rem + 2vw, 2.85rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1;
   color: var(--ink-light);
 }
 
@@ -1477,8 +1488,8 @@ a {
 }
 
 .quote-dialog__title {
-  font-size: clamp(2rem, 1.4rem + 1.8vw, 2.85rem);
-  line-height: 0.98;
+  font-size: clamp(1.75rem, 1.25rem + 1.3vw, 2.35rem);
+  line-height: 1.04;
   color: var(--ink);
 }
 .quote-dialog__title em { color: var(--accent); }
