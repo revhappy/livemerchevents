@@ -885,6 +885,240 @@ a {
 }
 .footer__links a { text-decoration: none; }
 .footer__links a:hover { color: var(--blank); text-decoration: underline; }
+.footer__links a[aria-current="page"] { color: var(--blank); }
+
+/* --------------------------------------------------------------------------
+   Legal pages (privacy, terms): an ink head with the title fitted to the
+   measure, then a contents list and numbered clauses on white.
+   -------------------------------------------------------------------------- */
+.legal-head {
+  background: var(--ink);
+  color: rgba(255, 255, 255, 0.72);
+  --focus: var(--blank);
+}
+
+.legal-head__inner {
+  container-type: inline-size;
+  padding-block: clamp(116px, 15vw, 210px) clamp(24px, 3.4vw, 44px);
+}
+
+/* Each page sets --fit, its title's width in ems (Mona Sans 75/900), so one
+   line fills the measure at every width, like the hero and the footer mark. */
+.legal-head__title {
+  color: var(--blank);
+  font-stretch: var(--display-stretch);
+  font-weight: var(--display-weight);
+  font-size: calc(98.5cqi / var(--fit, 6));
+  line-height: 0.84;
+  letter-spacing: -0.012em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.legal-head__foot {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  row-gap: 12px;
+  align-items: baseline;
+  margin-top: clamp(28px, 3.4vw, 48px);
+  padding-top: clamp(20px, 2vw, 28px);
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.legal-head__lede {
+  grid-column: 1 / span 6;
+  max-width: 30em;
+  color: var(--blank);
+  font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.3125rem);
+  font-weight: 450;
+  line-height: 1.45;
+}
+
+.legal-head__date {
+  grid-column: 9 / -1;
+  justify-self: end;
+  font-size: 0.9375rem;
+}
+.legal-head__foot p + p { margin-top: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .legal-head__title { animation: squeegee 0.95s cubic-bezier(0.7, 0, 0.25, 1) both; }
+  .legal-head__foot { animation: settle 0.8s ease 0.6s both; }
+}
+
+@media (max-width: 699px) {
+  .legal-head__lede,
+  .legal-head__date { grid-column: 1 / -1; justify-self: start; }
+}
+
+.legal {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  row-gap: 56px;
+  align-items: start;
+  padding-block: clamp(56px, 7vw, 112px) var(--section);
+}
+
+/* Contents */
+.legal__toc {
+  grid-column: 1 / span 3;
+  padding-top: 18px;
+  border-top: 2px solid var(--ink);
+}
+
+.legal__toc-title {
+  color: var(--stone);
+  font-size: 0.9375rem;
+  font-weight: 550;
+  line-height: 1.3;
+}
+
+.legal__toc ol {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: toc;
+}
+
+.legal__toc li {
+  counter-increment: toc;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  break-inside: avoid;
+  padding-block: 5px;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+.legal__toc li::before {
+  content: counter(toc);
+  color: var(--stone);
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+
+.legal__toc a { font-weight: 550; text-decoration: none; }
+.legal__toc a:hover { color: var(--blue); text-decoration: underline; }
+
+/* Clauses: number in the margin, heading in the display voice */
+.legal__body {
+  grid-column: 5 / -1;
+  border-top: 2px solid var(--ink);
+  counter-reset: clause;
+}
+
+.legal__section {
+  counter-increment: clause;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  align-items: baseline;
+  padding-block: clamp(30px, 3.2vw, 48px);
+  border-bottom: 1px solid var(--rule);
+}
+.legal__section::before {
+  content: counter(clause);
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 1rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.legal__section > * {
+  grid-column: 2;
+  max-width: 40em;
+}
+.legal__section > * + * { margin-top: 1em; }
+.legal__section > h2 + * { margin-top: 22px; }
+
+.legal__section h2 {
+  font-stretch: var(--display-stretch);
+  font-weight: var(--display-weight);
+  font-size: clamp(1.875rem, 1.3rem + 1.8vw, 3rem);   /* 30 → 48 */
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.legal__section > h3 {
+  margin-top: 1.75em;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.legal__section > h2 + h3 { margin-top: 22px; }
+.legal__section > h3 + * { margin-top: 0.6em; }
+
+.legal__section p,
+.legal__section li { color: #2B2B29; }
+
+.legal__section ul {
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+}
+.legal__section li {
+  position: relative;
+  padding-left: 1.5em;
+}
+.legal__section li + li { margin-top: 0.55em; }
+.legal__section li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 0.75em;
+  height: 2px;
+  background: var(--ink);
+}
+
+.legal__section a:hover { color: var(--blue); }
+
+@media (max-width: 899px) {
+  .legal__toc, .legal__body { grid-column: 1 / -1; }
+  .legal { row-gap: 40px; }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .legal__toc ol { columns: 2; column-gap: var(--col-gap); }
+}
+@media (max-width: 599px) {
+  .legal__section { grid-template-columns: 2.25rem minmax(0, 1fr); }
+}
+
+/* The press-blue field at the foot: how to reach us */
+.legal-contact {
+  background: var(--blue);
+  color: rgba(255, 255, 255, 0.86);
+  padding-block: clamp(72px, 8vw, 128px);
+  --focus: var(--blank);
+}
+
+.legal-contact__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  row-gap: 32px;
+  align-items: end;
+}
+
+.legal-contact__title {
+  grid-column: 1 / span 7;
+  color: var(--blank);
+  font-size: clamp(2.75rem, 1.2rem + 4.6vw, 6rem);
+}
+
+.legal-contact__body { grid-column: 9 / -1; }
+.legal-contact__body p { max-width: 26em; }
+.legal-contact__body .btn { margin-top: 24px; }
+.legal-contact .btn--ink:hover { border-color: var(--blank); }
+
+@media (max-width: 899px) {
+  .legal-contact__title { grid-column: 1 / span 11; }
+  .legal-contact__body { grid-column: 1 / span 10; }
+}
+@media (max-width: 599px) {
+  .legal-contact__title, .legal-contact__body { grid-column: 1 / -1; }
+}
 
 /* --------------------------------------------------------------------------
    Quote dialog
@@ -951,7 +1185,11 @@ a {
    Print
    -------------------------------------------------------------------------- */
 @media print {
-  .masthead, .hero__media, .hero__toggle, .quote-dialog, .contact__form, .strip, .crew { display: none; }
-  .hero, .process, .contact, .footer { background: none; color: #000; min-height: 0; }
-  .hero__title, .process__title, .steps__name, .contact__title, .footer__mark { color: #000; }
+  .masthead, .hero__media, .hero__toggle, .quote-dialog, .contact__form, .strip, .crew,
+  .legal__toc, .legal-contact .btn { display: none; }
+  .hero, .process, .contact, .footer, .legal-head, .legal-contact { background: none; color: #000; min-height: 0; }
+  .hero__title, .process__title, .steps__name, .contact__title, .footer__mark,
+  .legal-head__title, .legal-head__lede, .legal-contact__title { color: #000; }
+  .legal-head__inner { padding-top: 0; }
+  .legal__body { grid-column: 1 / -1; }
 }
