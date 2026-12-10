@@ -873,7 +873,7 @@ a {
   .stage:last-child { border-bottom: 0; }
 }
 
-/* Process Activation Spread: 1 wide booth panorama + 3 vertical stills */
+/* Process Activation Spread: 3 vertical detail stills */
 .process-spread {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -887,7 +887,6 @@ a {
   gap: 10px;
 }
 
-.process-spread__item--wide { grid-column: 1 / -1; }
 .process-spread__item--third { grid-column: span 4; }
 
 .process-spread__media {
@@ -906,23 +905,17 @@ a {
   transform: scale(1.025);
 }
 
-.process-spread__item--wide .process-spread__media img {
-  aspect-ratio: 21 / 9;
-  object-position: 50% 45%;
-}
 .process-spread__item--third .process-spread__media img {
   aspect-ratio: 4 / 5;
 }
 
 @media (max-width: 960px) {
-  .process-spread__item--wide .process-spread__media img { aspect-ratio: 16 / 9; }
   .process-spread__item--third { grid-column: span 6; }
   .process-spread__item--third:last-child { grid-column: 1 / -1; }
   .process-spread__item--third:last-child .process-spread__media img { aspect-ratio: 16 / 10; }
 }
 
 @media (max-width: 620px) {
-  .process-spread__item--wide .process-spread__media img { aspect-ratio: 4 / 3; }
   .process-spread__item--third,
   .process-spread__item--third:last-child { grid-column: 1 / -1; }
   .process-spread__item--third .process-spread__media img,
