@@ -5,6 +5,16 @@
    and understated monospaced production specs (IBM Plex Mono).
    ========================================================================== */
 
+/* Self-hosted Mona Sans used for the full-width fitted footer wordmark banner */
+@font-face {
+  font-family: "Mona Sans";
+  src: url("../assets/fonts/mona-sans-latin.woff2") format("woff2");
+  font-weight: 400 900;
+  font-stretch: 75% 100%;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* Surfaces */
   --obsidian: #121210;
@@ -413,7 +423,7 @@ a {
 }
 
 .hero__meta {
-  color: rgba(245, 241, 232, 0.84);
+  color: var(--accent-bright);
   margin-bottom: clamp(18px, 2.2vw, 28px);
 }
 
@@ -608,7 +618,8 @@ a {
   line-height: 1.04;
   color: var(--ink);
 }
-.experience__title em { color: var(--accent); }
+.experience__title > span { display: block; }
+.experience__title .accent-line { color: var(--accent); }
 
 .experience__copy-col { grid-column: 8 / -1; }
 
@@ -633,7 +644,7 @@ a {
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 0.92;
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .stat-callout__text {
@@ -882,8 +893,8 @@ a {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0.08em;
-  color: var(--accent-bright);
-  margin-bottom: 16px;
+  color: var(--muted-light);
+  margin-bottom: 14px;
 }
 
 .ledger__title {
@@ -892,7 +903,7 @@ a {
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.16;
-  color: var(--ink-light);
+  color: var(--accent-bright);
   margin-bottom: 12px;
 }
 
@@ -1165,16 +1176,15 @@ a {
   padding-top: 8px;
 }
 .contact__info .mono-meta {
-  color: var(--accent-bright);
+  color: var(--muted-light);
   margin-bottom: 16px;
 }
 
 .contact__title {
   font-size: clamp(2.35rem, 1.2rem + 2.9vw, 3.85rem);
   line-height: 1.02;
-  color: var(--ink-light);
+  color: var(--accent-bright);
 }
-.contact__title em { color: var(--accent-bright); }
 
 .contact__desc {
   margin-top: 22px;
@@ -1343,77 +1353,56 @@ a {
 }
 
 /* --------------------------------------------------------------------------
-   Footer (Obsidian)
+   Footer: Deep black with full-width fitted LIVE MERCH EVENTS wide banner
    -------------------------------------------------------------------------- */
 .site-footer {
-  background: var(--obsidian);
-  color: var(--ink-light);
+  background: #080807;
+  color: var(--muted-light);
   border-top: 1px solid var(--rule-dark);
-  padding-block: clamp(48px, 6vw, 76px) clamp(28px, 3vw, 40px);
   --focus: var(--ink-light);
 }
 
-.site-footer__top {
+.site-footer__wrap {
+  container-type: inline-size;
+}
+
+.site-footer__mark {
+  padding-top: clamp(44px, 6vw, 88px);
+  color: var(--ink-light);
+  font-family: "Mona Sans", var(--font-display);
+  font-stretch: 75%;
+  font-weight: 900;
+  font-size: calc(99.5cqi / 6.581);
+  line-height: 0.82;
+  letter-spacing: -0.012em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.site-footer__bar {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: flex-end;
-  gap: 32px;
-  padding-bottom: clamp(32px, 4vw, 52px);
-  border-bottom: 1px solid var(--rule-dark);
-}
-
-.site-footer__brand {
-  font-size: clamp(1.85rem, 1.15rem + 2vw, 2.85rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1;
-  color: var(--ink-light);
-}
-
-.site-footer__sub {
-  margin-top: 12px;
-  font-size: 0.9375rem;
+  align-items: baseline;
+  gap: 14px 32px;
+  margin-top: clamp(26px, 3vw, 42px);
+  padding-block: 22px 32px;
+  border-top: 1px solid var(--rule-dark);
+  font-size: 0.85rem;
   color: var(--muted-light);
-  max-width: 44ch;
 }
 
 .site-footer__nav ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 28px;
+  gap: 10px 24px;
   list-style: none;
 }
 .site-footer__nav a {
-  font-size: 0.9rem;
-  color: rgba(245, 241, 232, 0.8);
+  color: rgba(245, 241, 232, 0.78);
   text-decoration: none;
 }
 .site-footer__nav a:hover {
-  color: var(--ink-light);
-  text-decoration: underline;
-}
-
-.site-footer__bottom {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px 24px;
-  padding-top: 22px;
-  font-size: 0.84rem;
-  color: var(--muted-light);
-}
-
-.site-footer__policies {
-  display: flex;
-  gap: 24px;
-  list-style: none;
-}
-.site-footer__policies a {
-  text-decoration: none;
-}
-.site-footer__policies a:hover {
   color: var(--ink-light);
   text-decoration: underline;
 }
