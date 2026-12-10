@@ -62,10 +62,10 @@
 
   <main id="main">
     <!-- Hero: Full-Bleed Looping Event Video Backdrop -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
+    <section class="hero" id="top" data-video-region aria-labelledby="hero-title">
       <div class="hero__media" aria-hidden="true">
         <img class="hero__still" src="assets/img/hero-event-floor-poster-720.webp" width="720" height="1280" alt="" fetchpriority="high">
-        <video class="hero__video" data-hero-video autoplay muted loop playsinline preload="auto"
+        <video class="hero__video" data-bg-video autoplay muted loop playsinline preload="auto"
                poster="assets/img/hero-event-floor-poster-720.webp" disablepictureinpicture disableremoteplayback>
           <source src="assets/video/hero-event-floor-720.webm" type="video/webm; codecs=vp9">
           <source src="assets/video/hero-event-floor-720.mp4" type="video/mp4">
@@ -247,6 +247,53 @@
             <p class="stage__desc">Printing strictly on demand means no leftover boxes and no wasted inventory. When the doors close, we break down and leave the floor spotless.</p>
           </li>
         </ol>
+
+        <!-- Real Activation Build Walkthrough: 1 panoramic booth view + 3 vertical detail stills -->
+        <div class="process-spread" aria-label="Inside a live custom beanie and patch bar activation">
+          <figure class="process-spread__item process-spread__item--wide">
+            <div class="process-spread__media">
+              <img src="img/booth-wide-1600.webp" width="1600" height="747" loading="lazy"
+                   alt="Full view of a custom red pop-up press booth with two white digital heat presses on stainless counters, crew serving guests at the counter, and a branded beanie display wall.">
+            </div>
+            <figcaption class="gallery__caption">
+              <span class="gallery__tag">Turnkey Pop-Up Booth</span>
+              <span>Dual heat presses, crew counter &amp; branded display wall</span>
+            </figcaption>
+          </figure>
+
+          <figure class="process-spread__item process-spread__item--third">
+            <div class="process-spread__media">
+              <img src="img/beanie-wall-900.webp" width="747" height="1600" loading="lazy" style="--pos: 50% 42%"
+                   alt="Branded display grid showcasing finished custom knit pom beanies with Sprite, Fanta, and Coca-Cola patches next to a white heat press.">
+            </div>
+            <figcaption class="gallery__caption">
+              <span class="gallery__tag">Branded Display</span>
+              <span>Sample wall beside the press</span>
+            </figcaption>
+          </figure>
+
+          <figure class="process-spread__item process-spread__item--third">
+            <div class="process-spread__media">
+              <img src="img/beanie-cards-900.webp" width="900" height="1599" loading="lazy" style="--pos: 50% 60%"
+                   alt="Close-up of cream knit beanies paired with custom order cards where guests pick their patches and placement while waiting at the counter.">
+            </div>
+            <figcaption class="gallery__caption">
+              <span class="gallery__tag">Order Cards</span>
+              <span>Guests pick patches &amp; placement</span>
+            </figcaption>
+          </figure>
+
+          <figure class="process-spread__item process-spread__item--third">
+            <div class="process-spread__media">
+              <img src="img/beanie-table-900.webp" width="747" height="1600" loading="lazy" style="--pos: 50% 46%"
+                   alt="Pickup counter lined with finished custom-patched knit beanies as crew in red shirts hand one to a smiling guest.">
+            </div>
+            <figcaption class="gallery__caption">
+              <span class="gallery__tag">Live Pickup</span>
+              <span>Custom beanies pressed on demand</span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -295,16 +342,28 @@
           </li>
         </ul>
 
-        <div class="capabilities__cta">
-          <div class="capabilities__cta-media">
-            <img src="assets/img/press-crew-720.webp" width="720" height="1080" loading="lazy"
-                 alt="Crew operating a white heat press beside a patch station while a camera operator films the live activation.">
+        <div class="video-banner" data-video-region>
+          <div class="video-banner__media" aria-hidden="true">
+            <img class="video-banner__still" src="assets/img/booth-walkthrough-poster-720.webp" width="720" height="1280" loading="lazy" alt="">
+            <video class="video-banner__video" data-bg-video autoplay muted loop playsinline preload="metadata"
+                   poster="assets/img/booth-walkthrough-poster-720.webp" disablepictureinpicture disableremoteplayback>
+              <source src="assets/video/booth-walkthrough-720.webm" type="video/webm; codecs=vp9">
+              <source src="assets/video/booth-walkthrough-720.mp4" type="video/mp4">
+            </video>
           </div>
-          <div class="capabilities__cta-body">
-            <p class="mono-meta">Tailored Merchandise Solutions</p>
-            <h3 class="editorial-display capabilities__cta-title">Planning an upcoming summit, launch, or festival?</h3>
-            <p class="capabilities__cta-text">We customize every station—garments, graphics, packaging, and throughput—to match your venue and audience.</p>
-            <a class="btn btn--accent" href="#contact" data-open-quote>Get your custom quote</a>
+
+          <div class="video-banner__content">
+            <p class="mono-meta video-banner__eyebrow">Tailored Merchandise Solutions</p>
+            <h3 class="editorial-display video-banner__title">Planning an upcoming summit, launch, or festival?</h3>
+            <p class="video-banner__text">We customize every station—garments, graphics, packaging, and throughput—to match your venue and audience.</p>
+            <div class="video-banner__actions">
+              <a class="btn btn--accent" href="#contact" data-open-quote>Get your custom quote</a>
+              <button class="hero__toggle" type="button" data-video-toggle hidden>
+                <svg class="hero__toggle-pause" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg>
+                <svg class="hero__toggle-play" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 1 11 6l-8.5 5z" fill="currentColor"/></svg>
+                <span data-video-toggle-label>Pause video</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>

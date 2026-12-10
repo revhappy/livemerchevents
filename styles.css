@@ -873,6 +873,62 @@ a {
   .stage:last-child { border-bottom: 0; }
 }
 
+/* Process Activation Spread: 1 wide booth panorama + 3 vertical stills */
+.process-spread {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  margin-top: clamp(44px, 5vw, 72px);
+}
+
+.process-spread__item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.process-spread__item--wide { grid-column: 1 / -1; }
+.process-spread__item--third { grid-column: span 4; }
+
+.process-spread__media {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.process-spread__media img {
+  width: 100%;
+  object-fit: cover;
+  object-position: var(--pos, 50% 50%);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.process-spread__item:hover .process-spread__media img {
+  transform: scale(1.025);
+}
+
+.process-spread__item--wide .process-spread__media img {
+  aspect-ratio: 21 / 9;
+  object-position: 50% 45%;
+}
+.process-spread__item--third .process-spread__media img {
+  aspect-ratio: 4 / 5;
+}
+
+@media (max-width: 960px) {
+  .process-spread__item--wide .process-spread__media img { aspect-ratio: 16 / 9; }
+  .process-spread__item--third { grid-column: span 6; }
+  .process-spread__item--third:last-child { grid-column: 1 / -1; }
+  .process-spread__item--third:last-child .process-spread__media img { aspect-ratio: 16 / 10; }
+}
+
+@media (max-width: 620px) {
+  .process-spread__item--wide .process-spread__media img { aspect-ratio: 4 / 3; }
+  .process-spread__item--third,
+  .process-spread__item--third:last-child { grid-column: 1 / -1; }
+  .process-spread__item--third .process-spread__media img,
+  .process-spread__item--third:last-child .process-spread__media img { aspect-ratio: 4 / 4.6; }
+}
+
 /* --------------------------------------------------------------------------
    Capabilities Ledger (Deep Obsidian)
    -------------------------------------------------------------------------- */
@@ -926,53 +982,87 @@ a {
   line-height: 1.58;
 }
 
-/* Editorial Feature Strip inside Obsidian Section */
-.capabilities__cta {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--gap);
-  row-gap: 28px;
-  align-items: center;
+/* Dimmed, Muted Looping Video Banner inside Obsidian Section */
+.video-banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(360px, 38vw, 480px);
   margin-top: clamp(48px, 6vw, 80px);
-  padding: clamp(24px, 3.5vw, 40px);
-  background: var(--obsidian-soft);
   border: 1px solid var(--rule-dark);
   border-radius: var(--radius);
-}
-
-.capabilities__cta-media {
-  grid-column: 1 / span 4;
+  background: var(--obsidian-soft);
   overflow: hidden;
-  border-radius: var(--radius);
 }
-.capabilities__cta-media img {
+
+.video-banner__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.video-banner__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    rgba(18, 18, 16, 0.88) 0%,
+    rgba(18, 18, 16, 0.72) 55%,
+    rgba(18, 18, 16, 0.56) 100%
+  );
+}
+
+.video-banner__still,
+.video-banner__video {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: 100%;
   object-fit: cover;
-  object-position: 50% 24%;
+  object-position: 50% 48%;
+}
+.video-banner__video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
 }
 
-.capabilities__cta-body {
-  grid-column: 5 / -1;
-  padding-inline: clamp(0px, 2vw, 24px);
+@media (prefers-reduced-motion: reduce) {
+  .video-banner__video,
+  .video-banner .hero__toggle { display: none !important; }
 }
-.capabilities__cta-body .mono-meta {
+
+.video-banner__content {
+  position: relative;
+  width: 100%;
+  padding: clamp(28px, 4.5vw, 56px);
+}
+
+.video-banner__eyebrow {
   color: var(--accent-bright);
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
-.capabilities__cta-title {
-  font-size: clamp(1.65rem, 1.1rem + 1.5vw, 2.35rem);
-  color: var(--ink-light);
-  line-height: 1.1;
-  max-width: 22ch;
+.video-banner__title {
+  font-size: clamp(1.75rem, 1.15rem + 1.8vw, 2.75rem);
+  color: #FFFFFF;
+  line-height: 1.06;
+  max-width: 20ch;
 }
 
-.capabilities__cta-text {
+.video-banner__text {
   margin-top: 14px;
-  margin-bottom: 24px;
-  color: var(--muted-light);
-  max-width: 46ch;
+  color: rgba(245, 241, 232, 0.86);
+  max-width: 48ch;
+}
+
+.video-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-top: 28px;
 }
 
 @media (max-width: 960px) {

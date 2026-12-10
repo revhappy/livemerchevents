@@ -268,32 +268,35 @@ if (menuToggle && mobileMenu) {
 }
 
 /* --------------------------------------------------------------------------
-   Hero Portrait Video (reduced motion, pause/play, pause off-screen)
+   Background Videos (reduced motion, pause/play, pause off-screen)
+   Supports any number of [data-video-region] blocks (hero + mid-page banner).
    -------------------------------------------------------------------------- */
-const heroVideo = document.querySelector("[data-hero-video]");
-const heroToggle = document.querySelector("[data-video-toggle]");
-const heroToggleLabel = heroToggle && heroToggle.querySelector("[data-video-toggle-label]");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-if (heroVideo) {
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+function initBgVideo(region) {
+  const video = region.querySelector("[data-bg-video], [data-hero-video]");
+  if (!video) return;
+
+  const toggle = region.querySelector("[data-video-toggle]");
+  const toggleLabel = toggle && toggle.querySelector("[data-video-toggle-label]");
   let userPaused = false;
   let inView = true;
 
   if (reduceMotion.matches) {
-    heroVideo.removeAttribute("autoplay");
-    heroVideo.preload = "none";
+    video.removeAttribute("autoplay");
+    video.preload = "none";
   }
 
   const updateToggle = () => {
-    if (!heroToggle) return;
-    heroToggle.hidden = reduceMotion.matches;
-    heroToggle.dataset.state = userPaused ? "paused" : "playing";
-    if (heroToggleLabel) heroToggleLabel.textContent = userPaused ? "Play video" : "Pause video";
+    if (!toggle) return;
+    toggle.hidden = reduceMotion.matches;
+    toggle.dataset.state = userPaused ? "paused" : "playing";
+    if (toggleLabel) toggleLabel.textContent = userPaused ? "Play video" : "Pause video";
   };
 
   const sync = () => {
     if (!reduceMotion.matches && !userPaused && inView) {
-      const attempt = heroVideo.play();
+      const attempt = video.play();
       if (attempt && attempt.catch) {
         attempt.catch((error) => {
           if (error && error.name === "NotAllowedError") {
@@ -303,13 +306,13 @@ if (heroVideo) {
         });
       }
     } else {
-      heroVideo.pause();
+      video.pause();
     }
     updateToggle();
   };
 
-  if (heroToggle) {
-    heroToggle.addEventListener("click", () => {
+  if (toggle) {
+    toggle.addEventListener("click", () => {
       userPaused = !userPaused;
       sync();
     });
@@ -321,8 +324,10 @@ if (heroVideo) {
     new IntersectionObserver((entries) => {
       inView = entries[0].isIntersecting;
       sync();
-    }).observe(heroVideo.closest(".hero") || heroVideo);
+    }).observe(region);
   }
 
   sync();
 }
+
+document.querySelectorAll("[data-video-region]").forEach(initBgVideo);
