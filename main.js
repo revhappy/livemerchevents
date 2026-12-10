@@ -1,0 +1,328 @@
+/* ==========================================================================
+   Live Merch Events — Alternative 1 behaviour
+   - Single lead submission integration point: sendLead(lead)
+   - Gentle inline & modal form validation + thank-you state
+   - Accessible quote modal (<dialog>) with #contact fallback
+   - Hero portrait video pause/play, reduced-motion, and off-screen pause
+   - Scroll-aware header & mobile navigation drawer
+   ========================================================================== */
+
+/* ==========================================================================
+   FORM SUBMISSION: THE ONE INTEGRATION POINT
+   --------------------------------------------------------------------------
+   Both the inline consultation form and the "Get a quote" dialog call
+   sendLead(lead). To connect to GoHighLevel, Formspree, or a custom webhook,
+   replace the body below:
+
+     const res = await fetch("YOUR_FORM_ENDPOINT_URL", {
+       method: "POST",
+       headers: { "Content-Type": "application/json" },
+       body: JSON.stringify(lead),
+     });
+     if (!res.ok) throw new Error("Request failed: " + res.status);
+
+   Payload shape:
+     { name, company, phone, email, message, source, page, submittedAt }
+
+   Currently does not send data anywhere; simulates a brief network request.
+   ========================================================================== */
+async function sendLead(lead) {
+  void lead;
+  await new Promise((resolve) => setTimeout(resolve, 550));
+}
+/* ======================= end of integration point ======================= */
+
+
+/* --------------------------------------------------------------------------
+   Gentle Validation (only Name is required; Email & Phone checked if typed)
+   -------------------------------------------------------------------------- */
+const RULES = {
+  name(value) {
+    return value.trim() ? "" : "Please enter your name so we know who to reply to.";
+  },
+  email(value) {
+    const v = value.trim();
+    if (!v) return "";
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
+      ? ""
+      : "Please check the email format (for example, name@company.com).";
+  },
+  phone(value) {
+    const v = value.trim();
+    if (!v) return "";
+    return v.replace(/\D/g, "").length >= 7
+      ? ""
+      : "Please enter a valid phone number with at least 7 digits.";
+  },
+};
+
+function showFieldError(input, message) {
+  const errorEl = document.getElementById(input.id + "-error");
+  if (message) {
+    input.setAttribute("aria-invalid", "true");
+    if (errorEl) {
+      errorEl.textContent = message;
+      errorEl.hidden = false;
+    }
+  } else {
+    input.removeAttribute("aria-invalid");
+    if (errorEl) {
+      errorEl.textContent = "";
+      errorEl.hidden = true;
+    }
+  }
+}
+
+function validateField(input) {
+  const rule = RULES[input.name];
+  if (!rule) return true;
+  const message = rule(input.value);
+  showFieldError(input, message);
+  return !message;
+}
+
+function validateForm(form) {
+  let firstInvalid = null;
+  for (const input of form.querySelectorAll("input, textarea")) {
+    if (!validateField(input) && !firstInvalid) firstInvalid = input;
+  }
+  return firstInvalid;
+}
+
+function readLead(form) {
+  const data = new FormData(form);
+  const get = (key) => String(data.get(key) || "").trim();
+  return {
+    name: get("name"),
+    company: get("company"),
+    phone: get("phone"),
+    email: get("email"),
+    message: get("message"),
+    source: form.dataset.source || "alternative1",
+    page: window.location.href,
+    submittedAt: new Date().toISOString(),
+  };
+}
+
+function firstName(fullName) {
+  return fullName.split(/\s+/)[0] || "there";
+}
+
+function resetLeadForm(host) {
+  const form = host.querySelector("[data-lead-form]");
+  const success = host.querySelector("[data-lead-success]");
+  form.reset();
+  form.dataset.attempted = "";
+  form.querySelectorAll("input, textarea").forEach((el) => showFieldError(el, ""));
+  const status = form.querySelector(".lead-form__status");
+  status.textContent = "";
+  status.classList.remove("is-error");
+  form.hidden = false;
+  success.hidden = true;
+  delete host.dataset.state;
+}
+
+function initLeadForm(form) {
+  const host = form.closest("[data-form-host]");
+  const success = host.querySelector("[data-lead-success]");
+  const submit = form.querySelector('[type="submit"]');
+  const status = form.querySelector(".lead-form__status");
+
+  form.addEventListener("input", (event) => {
+    if (form.dataset.attempted && event.target.name in RULES) {
+      validateField(event.target);
+    }
+  });
+
+  form.addEventListener("focusout", (event) => {
+    const el = event.target;
+    if (!form.dataset.attempted && el.name in RULES && el.name !== "name" && el.value.trim()) {
+      validateField(el);
+    }
+  });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    form.dataset.attempted = "true";
+    status.textContent = "";
+    status.classList.remove("is-error");
+
+    const firstInvalid = validateForm(form);
+    if (firstInvalid) {
+      firstInvalid.focus();
+      return;
+    }
+
+    const lead = readLead(form);
+    submit.disabled = true;
+    submit.textContent = "Sending…";
+
+    try {
+      await sendLead(lead);
+      host.querySelectorAll("[data-lead-first-name]").forEach((el) => {
+        el.textContent = firstName(lead.name);
+      });
+      form.hidden = true;
+      success.hidden = false;
+      host.dataset.state = "sent";
+      success.focus();
+    } catch (error) {
+      console.error(error);
+      status.textContent = "Your request didn’t go through. Please check your connection and try again.";
+      status.classList.add("is-error");
+    } finally {
+      submit.disabled = false;
+      submit.textContent = submit.dataset.submitLabel || "Send request";
+    }
+  });
+
+  host.querySelectorAll("[data-lead-reset]").forEach((button) => {
+    button.addEventListener("click", () => {
+      resetLeadForm(host);
+      form.querySelector("input").focus();
+    });
+  });
+}
+
+document.querySelectorAll("[data-lead-form]").forEach(initLeadForm);
+
+/* --------------------------------------------------------------------------
+   Quote Dialog
+   -------------------------------------------------------------------------- */
+const dialog = document.getElementById("quote-dialog");
+let lastTrigger = null;
+
+if (dialog && typeof dialog.showModal === "function") {
+  const dialogHost = dialog.querySelector("[data-form-host]");
+
+  document.querySelectorAll("[data-open-quote]").forEach((trigger) => {
+    trigger.setAttribute("role", "button");
+    trigger.setAttribute("aria-haspopup", "dialog");
+    trigger.addEventListener("click", (event) => {
+      event.preventDefault();
+      lastTrigger = trigger;
+      if (!dialogHost.querySelector("[data-lead-success]").hidden) {
+        resetLeadForm(dialogHost);
+      }
+      dialog.showModal();
+      const firstInput = dialog.querySelector("input");
+      if (firstInput) firstInput.focus();
+    });
+    trigger.addEventListener("keydown", (event) => {
+      if (event.key === " ") {
+        event.preventDefault();
+        trigger.click();
+      }
+    });
+  });
+
+  dialog.querySelectorAll("[data-dialog-close]").forEach((button) => {
+    button.addEventListener("click", () => dialog.close());
+  });
+
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  dialog.addEventListener("close", () => {
+    if (lastTrigger) lastTrigger.focus();
+  });
+}
+
+/* --------------------------------------------------------------------------
+   Header scroll state & mobile menu drawer
+   -------------------------------------------------------------------------- */
+const header = document.querySelector("[data-header]");
+if (header) {
+  const syncHeader = () => {
+    header.classList.toggle("is-scrolled", window.scrollY > 24);
+  };
+  window.addEventListener("scroll", syncHeader, { passive: true });
+  syncHeader();
+}
+
+const menuToggle = document.querySelector("[data-menu-toggle]");
+const mobileMenu = document.querySelector("[data-mobile-menu]");
+if (menuToggle && mobileMenu) {
+  const setMenuOpen = (open) => {
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    mobileMenu.hidden = !open;
+  };
+
+  menuToggle.addEventListener("click", () => {
+    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+    setMenuOpen(!isOpen);
+  });
+
+  mobileMenu.querySelectorAll("[data-menu-link]").forEach((link) => {
+    link.addEventListener("click", () => setMenuOpen(false));
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !mobileMenu.hidden) {
+      setMenuOpen(false);
+      menuToggle.focus();
+    }
+  });
+}
+
+/* --------------------------------------------------------------------------
+   Hero Portrait Video (reduced motion, pause/play, pause off-screen)
+   -------------------------------------------------------------------------- */
+const heroVideo = document.querySelector("[data-hero-video]");
+const heroToggle = document.querySelector("[data-video-toggle]");
+const heroToggleLabel = heroToggle && heroToggle.querySelector("[data-video-toggle-label]");
+
+if (heroVideo) {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let userPaused = false;
+  let inView = true;
+
+  if (reduceMotion.matches) {
+    heroVideo.removeAttribute("autoplay");
+    heroVideo.preload = "none";
+  }
+
+  const updateToggle = () => {
+    if (!heroToggle) return;
+    heroToggle.hidden = reduceMotion.matches;
+    heroToggle.dataset.state = userPaused ? "paused" : "playing";
+    if (heroToggleLabel) heroToggleLabel.textContent = userPaused ? "Play video" : "Pause video";
+  };
+
+  const sync = () => {
+    if (!reduceMotion.matches && !userPaused && inView) {
+      const attempt = heroVideo.play();
+      if (attempt && attempt.catch) {
+        attempt.catch((error) => {
+          if (error && error.name === "NotAllowedError") {
+            userPaused = true;
+            updateToggle();
+          }
+        });
+      }
+    } else {
+      heroVideo.pause();
+    }
+    updateToggle();
+  };
+
+  if (heroToggle) {
+    heroToggle.addEventListener("click", () => {
+      userPaused = !userPaused;
+      sync();
+    });
+  }
+
+  if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", sync);
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => {
+      inView = entries[0].isIntersecting;
+      sync();
+    }).observe(heroVideo.closest(".hero") || heroVideo);
+  }
+
+  sync();
+}
