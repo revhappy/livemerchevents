@@ -11,24 +11,54 @@
    FORM SUBMISSION: THE ONE INTEGRATION POINT
    --------------------------------------------------------------------------
    Both the inline consultation form and the "Get a quote" dialog call
-   sendLead(lead). To connect to GoHighLevel, Formspree, or a custom webhook,
-   replace the body below:
+   sendLead(lead), which emails the lead to LEAD_EMAIL (the address shown on
+   the page) through FormSubmit (formsubmit.co), a form-to-email relay for
+   static sites. There is no account: the first submission from a new domain
+   sends an "Activate Form" email to LEAD_EMAIL, and nothing is delivered
+   until that link is clicked.
 
-     const res = await fetch("YOUR_FORM_ENDPOINT_URL", {
-       method: "POST",
-       headers: { "Content-Type": "application/json" },
-       body: JSON.stringify(lead),
-     });
-     if (!res.ok) throw new Error("Request failed: " + res.status);
+   sendLead throws unless FormSubmit confirms delivery, so the visitor sees
+   an error with the email address instead of a false "Thanks".
 
-   Payload shape:
+   Lead shape (from readLead):
      { name, company, phone, email, message, source, page, submittedAt }
-
-   Currently does not send data anywhere; simulates a brief network request.
    ========================================================================== */
+const LEAD_EMAIL = "events@livemerchevents.com";
+const LEAD_ENDPOINT = "https://formsubmit.co/ajax/" + LEAD_EMAIL;
+
 async function sendLead(lead) {
-  void lead;
-  await new Promise((resolve) => setTimeout(resolve, 550));
+  const fields = {
+    Name: lead.name,
+    Company: lead.company || "Not given",
+    Phone: lead.phone || "Not given",
+    Email: lead.email || "Not given",
+    "Event details": lead.message || "Not given",
+    Form: /dialog/.test(lead.source) ? "Get a quote pop-up" : "Contact form",
+    Page: lead.page,
+    // FormSubmit settings
+    _subject: "New event inquiry from " + lead.name + (lead.company ? ", " + lead.company : ""),
+    _template: "table",
+    _captcha: "false",
+  };
+  if (lead.email) fields._replyto = lead.email;
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 20000);
+  try {
+    const res = await fetch(LEAD_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(fields),
+      signal: controller.signal,
+    });
+    const data = await res.json().catch(() => ({}));
+    // FormSubmit reports success as "true" (a string); accept a boolean too.
+    if (!res.ok || String(data.success) !== "true") {
+      throw new Error("Lead not delivered (" + res.status + "): " + (data.message || "no message"));
+    }
+  } finally {
+    clearTimeout(timer);
+  }
 }
 /* ======================= end of integration point ======================= */
 
@@ -168,7 +198,11 @@ function initLeadForm(form) {
       success.focus();
     } catch (error) {
       console.error(error);
-      status.textContent = "Your request didn’t go through. Please check your connection and try again.";
+      const mail = document.createElement("a");
+      mail.href = "mailto:" + LEAD_EMAIL;
+      mail.textContent = LEAD_EMAIL;
+      status.textContent = "Your request didn’t go through. Please try again, or email us at ";
+      status.append(mail, ".");
       status.classList.add("is-error");
     } finally {
       submit.disabled = false;
