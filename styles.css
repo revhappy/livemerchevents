@@ -714,33 +714,24 @@ a {
 @media (max-width: 960px) {
   .experience__title-col,
   .experience__copy-col { grid-column: 1 / -1; }
-  .gallery__item--wide { grid-column: 1 / -1; }
+  /* Tablet: wide photo leads full width, then tall + thirds in half-width pairs */
+  .gallery__item--wide { grid-column: 1 / -1; grid-row: 1; }
   .gallery__item--wide .gallery__media { height: auto; }
   .gallery__item--wide .gallery__media img { height: auto; aspect-ratio: 16 / 10; }
-  /* Tablet: patch photo full width, then the two tall photos side by side */
-  .gallery__item--wide-end { grid-column: 1 / -1; grid-row: 1; }
-  .gallery__item--tall { grid-column: 7 / -1; grid-row: 2; }
-  .gallery__item--tall-start { grid-column: 1 / span 6; }
+  .gallery__item--tall { grid-column: 1 / span 6; }
   .gallery__item--tall .gallery__media { height: auto; }
   .gallery__item--tall .gallery__media img { height: auto; aspect-ratio: 4 / 5; }
   .gallery__item--third { grid-column: span 6; }
-  .gallery__item--third:last-child { grid-column: 1 / -1; }
-  .gallery__item--third:last-child .gallery__media img { aspect-ratio: 16 / 10; }
 }
 
 @media (max-width: 620px) {
   .gallery__item--wide,
   .gallery__item--tall,
-  .gallery__item--tall-start,
-  .gallery__item--wide-end,
-  .gallery__item--third,
-  .gallery__item--third:last-child { grid-column: 1 / -1; }
-  .gallery__item--tall,
-  .gallery__item--wide-end { grid-row: auto; }
+  .gallery__item--third { grid-column: 1 / -1; }
+  .gallery__item--wide { grid-row: auto; }
   .gallery__item--wide .gallery__media img { aspect-ratio: 4 / 3; }
   .gallery__item--tall .gallery__media img,
-  .gallery__item--third .gallery__media img,
-  .gallery__item--third:last-child .gallery__media img { aspect-ratio: 4 / 4.6; }
+  .gallery__item--third .gallery__media img { aspect-ratio: 4 / 4.6; }
   .stat-callout { flex-direction: column; gap: 8px; }
 }
 
@@ -856,53 +847,8 @@ a {
 }
 
 /* Process Activation Spread: 3 vertical detail stills */
-.process-spread {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 24px);
-  margin-top: clamp(44px, 5vw, 72px);
-}
-
-.process-spread__item {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.process-spread__item--third { grid-column: span 4; }
-
-.process-spread__media {
-  overflow: hidden;
-  border-radius: var(--radius);
-  background: var(--paper);
-}
-
-.process-spread__media img {
-  width: 100%;
-  object-fit: cover;
-  object-position: var(--pos, 50% 50%);
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.process-spread__item:hover .process-spread__media img {
-  transform: scale(1.025);
-}
-
-.process-spread__item--third .process-spread__media img {
-  aspect-ratio: 4 / 5;
-}
-
-@media (max-width: 960px) {
-  .process-spread__item--third { grid-column: span 6; }
-  .process-spread__item--third:last-child { grid-column: 1 / -1; }
-  .process-spread__item--third:last-child .process-spread__media img { aspect-ratio: 16 / 10; }
-}
-
-@media (max-width: 620px) {
-  .process-spread__item--third,
-  .process-spread__item--third:last-child { grid-column: 1 / -1; }
-  .process-spread__item--third .process-spread__media img,
-  .process-spread__item--third:last-child .process-spread__media img { aspect-ratio: 4 / 4.6; }
-}
+.process .gallery { margin-top: clamp(44px, 5vw, 72px); }
+.process .gallery__media { background: var(--paper); }
 
 /* --------------------------------------------------------------------------
    Capabilities Ledger (Deep Obsidian)
