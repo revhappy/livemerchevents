@@ -717,9 +717,10 @@ a {
   .gallery__item--wide { grid-column: 1 / -1; }
   .gallery__item--wide .gallery__media { height: auto; }
   .gallery__item--wide .gallery__media img { height: auto; aspect-ratio: 16 / 10; }
-  .gallery__item--tall { grid-column: 1 / span 6; }
-  .gallery__item--tall-start { grid-column: 7 / -1; }
-  .gallery__item--wide-end { grid-column: 1 / -1; }
+  /* Tablet: patch photo full width, then the two tall photos side by side */
+  .gallery__item--wide-end { grid-column: 1 / -1; grid-row: 1; }
+  .gallery__item--tall { grid-column: 7 / -1; grid-row: 2; }
+  .gallery__item--tall-start { grid-column: 1 / span 6; }
   .gallery__item--tall .gallery__media { height: auto; }
   .gallery__item--tall .gallery__media img { height: auto; aspect-ratio: 4 / 5; }
   .gallery__item--third { grid-column: span 6; }
@@ -734,6 +735,8 @@ a {
   .gallery__item--wide-end,
   .gallery__item--third,
   .gallery__item--third:last-child { grid-column: 1 / -1; }
+  .gallery__item--tall,
+  .gallery__item--wide-end { grid-row: auto; }
   .gallery__item--wide .gallery__media img { aspect-ratio: 4 / 3; }
   .gallery__item--tall .gallery__media img,
   .gallery__item--third .gallery__media img,
