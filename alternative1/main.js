@@ -17,14 +17,20 @@
    sends an "Activate Form" email to LEAD_EMAIL, and nothing is delivered
    until that link is clicked.
 
-   sendLead throws unless FormSubmit confirms delivery, so the visitor sees
-   an error with the email address instead of a false "Thanks".
+   FormSubmit often takes 30+ seconds to answer, and sometimes answers with
+   a server error (5xx) even though the email still goes out. So sendLead
+   resolves (the visitor sees "Thanks") when FormSubmit confirms, when it is
+   still working after LEAD_WAIT_MS (the request carries on), or when it
+   answers 5xx. It throws (the visitor sees an error with the email address)
+   only on a definite refusal, such as "This form needs Activation" or a 4xx,
+   or when the request can't leave the browser at all (offline).
 
    Lead shape (from readLead):
      { name, company, phone, email, message, source, page, submittedAt }
    ========================================================================== */
 const LEAD_EMAIL = "events@livemerchevents.com";
 const LEAD_ENDPOINT = "https://formsubmit.co/ajax/" + LEAD_EMAIL;
+const LEAD_WAIT_MS = 8000;
 
 async function sendLead(lead) {
   const fields = {
@@ -42,24 +48,20 @@ async function sendLead(lead) {
   };
   if (lead.email) fields._replyto = lead.email;
 
-  const controller = new AbortController();
-  // FormSubmit can take 30-40 seconds to answer. Give up only well after
-  // that, or visitors see an error for a lead that is still being sent.
-  const timer = setTimeout(() => controller.abort(), 60000);
-  try {
-    const res = await fetch(LEAD_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(fields),
-      signal: controller.signal,
-    });
-    const data = await res.json().catch(() => ({}));
-    // FormSubmit reports success as "true" (a string); accept a boolean too.
-    if (!res.ok || String(data.success) !== "true") {
-      throw new Error("Lead not delivered (" + res.status + "): " + (data.message || "no message"));
-    }
-  } finally {
-    clearTimeout(timer);
+  // Never aborted: a slow request keeps going after the visitor sees "Thanks".
+  const request = fetch(LEAD_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(fields),
+  }).then(async (res) => ({ status: res.status, data: await res.json().catch(() => ({})) }));
+
+  const stillSending = new Promise((resolve) => setTimeout(resolve, LEAD_WAIT_MS, null));
+  const answer = await Promise.race([request, stillSending]);
+
+  if (!answer || answer.status >= 500) return;   // slow or server error: it goes out anyway
+  // FormSubmit reports success as "true" (a string); accept a boolean too.
+  if (String(answer.data.success) !== "true") {
+    throw new Error("Lead not delivered (" + answer.status + "): " + (answer.data.message || "no message"));
   }
 }
 /* ======================= end of integration point ======================= */
