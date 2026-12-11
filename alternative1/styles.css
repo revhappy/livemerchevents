@@ -1285,10 +1285,6 @@ a {
   border-bottom: 1px solid var(--rule-light);
 }
 .form-sheet__tag { color: var(--ink); }
-.form-sheet__req {
-  font-size: 0.8125rem;
-  color: var(--muted);
-}
 
 /* Shared Form Controls */
 .lead-form__fields {

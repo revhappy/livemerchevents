@@ -68,7 +68,8 @@ async function sendLead(lead) {
 
 
 /* --------------------------------------------------------------------------
-   Gentle Validation (only Name is required; Email & Phone checked if typed)
+   Gentle Validation: Name is required, plus a phone number or an email
+   (at least one). Phone and email formats are checked when typed.
    -------------------------------------------------------------------------- */
 const RULES = {
   name(value) {
@@ -115,12 +116,40 @@ function validateField(input) {
   return !message;
 }
 
+const CONTACT_MISSING = "Please add a phone number or an email so we can get back to you.";
+
+// Phone and email are checked together: each must be well formed if typed,
+// and at least one must be filled in. When both are empty, one message shows
+// under Email, both fields are flagged, and Phone also points at that message.
+// Returns the first invalid field of the pair, or null.
+function validateContact(form) {
+  const phone = form.elements.phone;
+  const email = form.elements.email;
+  if (!phone || !email) return null;
+  phone.setAttribute("aria-describedby", phone.id + "-error");
+  const phoneOk = validateField(phone);
+  const emailOk = validateField(email);
+  if (!phone.value.trim() && !email.value.trim()) {
+    showFieldError(email, CONTACT_MISSING);
+    phone.setAttribute("aria-invalid", "true");
+    phone.setAttribute("aria-describedby", phone.id + "-error " + email.id + "-error");
+    return phone;
+  }
+  if (!phoneOk) return phone;
+  if (!emailOk) return email;
+  return null;
+}
+
 function validateForm(form) {
   let firstInvalid = null;
   for (const input of form.querySelectorAll("input, textarea")) {
+    if (input.name === "phone" || input.name === "email") continue;
     if (!validateField(input) && !firstInvalid) firstInvalid = input;
   }
-  return firstInvalid;
+  // Always check the pair so every problem shows at once. Name comes before
+  // phone and email in the form, so it gets focus first.
+  const contactInvalid = validateContact(form);
+  return firstInvalid || contactInvalid;
 }
 
 function readLead(form) {
@@ -148,6 +177,7 @@ function resetLeadForm(host) {
   form.reset();
   form.dataset.attempted = "";
   form.querySelectorAll("input, textarea").forEach((el) => showFieldError(el, ""));
+  if (form.elements.phone) form.elements.phone.setAttribute("aria-describedby", form.elements.phone.id + "-error");
   const status = form.querySelector(".lead-form__status");
   status.textContent = "";
   status.classList.remove("is-error");
@@ -163,9 +193,10 @@ function initLeadForm(form) {
   const status = form.querySelector(".lead-form__status");
 
   form.addEventListener("input", (event) => {
-    if (form.dataset.attempted && event.target.name in RULES) {
-      validateField(event.target);
-    }
+    if (!form.dataset.attempted) return;
+    const name = event.target.name;
+    if (name === "phone" || name === "email") validateContact(form);
+    else if (name in RULES) validateField(event.target);
   });
 
   form.addEventListener("focusout", (event) => {
